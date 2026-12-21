@@ -1,5 +1,6 @@
 package com.familyplanner.auth;
 
+import com.familyplanner.family.MemberRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,9 +16,11 @@ import org.springframework.web.filter.OncePerRequestFilter;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
+    private final MemberRepository members;
 
-    public JwtAuthenticationFilter(JwtService jwtService) {
+    public JwtAuthenticationFilter(JwtService jwtService, MemberRepository members) {
         this.jwtService = jwtService;
+        this.members = members;
     }
 
     @Override
@@ -25,7 +28,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String header = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (header != null && header.startsWith("Bearer ")) {
-            jwtService.parse(header.substring(7)).ifPresent(principal -> {
+            jwtService.parse(header.substring(7))
+                    .flatMap(p -> members.findByIdAndActiveTrue(p.memberId())
+                            .map(m -> new AuthenticatedMember(m.getId(), m.getFamilyId(), m.getRole())))
+                    .ifPresent(principal -> {
                 var auth = new UsernamePasswordAuthenticationToken(
                         principal, null, List.of(new SimpleGrantedAuthority("ROLE_" + principal.role().name())));
                 SecurityContextHolder.getContext().setAuthentication(auth);

@@ -55,8 +55,21 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     }
     throw new ApiError(res.status, detail)
   }
+  if (res.status === 204) return undefined as T
   return res.json() as Promise<T>
 }
 
 export const post = <T>(path: string, body: unknown) =>
   api<T>(path, { method: 'POST', body: JSON.stringify(body) })
+
+export const patch = <T>(path: string, body: unknown) =>
+  api<T>(path, { method: 'PATCH', body: JSON.stringify(body) })
+
+export const del = (path: string) => api<void>(path, { method: 'DELETE' })
+
+export interface UpdateMemberRequest {
+  name?: string
+  email?: string
+  role?: Role
+  color?: string
+}

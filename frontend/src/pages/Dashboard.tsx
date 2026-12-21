@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, post, type Family, type Member, type Role } from '../api'
 import { useSession } from '../session'
+import { MemberRow } from './MemberRow'
 
 export function Dashboard() {
   const { me, signOut } = useSession()
@@ -41,10 +42,7 @@ export function Dashboard() {
       <h2>Members</h2>
       <ul>
         {family?.members.map((m) => (
-          <li key={m.id}>
-            <span style={{ background: m.color, display: 'inline-block', width: 12, height: 12, borderRadius: 6 }} />{' '}
-            {m.name} — {m.role.toLowerCase()}
-          </li>
+          <MemberRow key={m.id} member={m} isParent={me?.role === 'PARENT'} isSelf={m.id === me?.id} />
         ))}
       </ul>
 
