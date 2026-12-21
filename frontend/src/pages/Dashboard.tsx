@@ -27,7 +27,7 @@ export function Dashboard() {
 
   return (
     <main style={{ maxWidth: 640, margin: '2rem auto' }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h1>{family?.name ?? 'Family'}</h1>
         <button
           onClick={() => {
