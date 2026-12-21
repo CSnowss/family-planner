@@ -38,6 +38,12 @@ public class Member {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
+    @Column(nullable = false)
+    private boolean active = true;
+
+    @Column(name = "deactivated_at")
+    private Instant deactivatedAt;
+
     protected Member() {}
 
     public Member(UUID familyId, String name, String email, String passwordHash, Role role, String color) {
@@ -56,4 +62,16 @@ public class Member {
     public String getPasswordHash() { return passwordHash; }
     public Role getRole() { return role; }
     public String getColor() { return color; }
+    public boolean isActive() { return active; }
+
+    public void setName(String name) { this.name = name; }
+    public void setEmail(String email) { this.email = email; }
+    public void setColor(String color) { this.color = color; }
+    public void setRole(Role role) { this.role = role; }
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+
+    public void deactivate() {
+        this.active = false;
+        this.deactivatedAt = Instant.now();
+    }
 }

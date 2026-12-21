@@ -34,7 +34,7 @@ public class AuthService {
 
     @Transactional
     public AuthResponse registerFamily(RegisterFamilyRequest req) {
-        if (members.existsByEmailIgnoreCase(req.email())) {
+        if (members.existsByEmailIgnoreCaseAndActiveTrue(req.email())) {
             throw new ApiException(HttpStatus.CONFLICT, "Email is already registered");
         }
         Family family = families.save(new Family(req.familyName().trim()));
@@ -46,7 +46,7 @@ public class AuthService {
 
     @Transactional(readOnly = true)
     public AuthResponse login(LoginRequest req) {
-        Member member = members.findByEmailIgnoreCase(req.email().trim())
+        Member member = members.findByEmailIgnoreCaseAndActiveTrue(req.email().trim())
                 .filter(m -> encoder.matches(req.password(), m.getPasswordHash()))
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
         return new AuthResponse(jwt.issue(member), MemberResponse.from(member));
