@@ -30,7 +30,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   }
 
   return (
-    <form onSubmit={submit} style={{ maxWidth: 320, margin: '4rem auto', display: 'grid', gap: 8 }}>
+    <form onSubmit={submit} className="auth-card">
       <h1>{isRegister ? 'Create your family' : 'Sign in'}</h1>
       {isRegister && (
         <>
