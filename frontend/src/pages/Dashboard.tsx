@@ -26,8 +26,8 @@ export function Dashboard() {
   }
 
   return (
-    <main style={{ maxWidth: 640, margin: '2rem auto' }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between' }}>
+    <main className="dashboard">
+      <header className="dashboard-header">
         <h1>{family?.name ?? 'Family'}</h1>
         <button
           onClick={() => {
@@ -40,14 +40,14 @@ export function Dashboard() {
       </header>
 
       <h2>Members</h2>
-      <ul>
+      <ul className="members-list">
         {family?.members.map((m) => (
           <MemberRow key={m.id} member={m} isParent={me?.role === 'PARENT'} isSelf={m.id === me?.id} />
         ))}
       </ul>
 
       {me?.role === 'PARENT' && (
-        <form onSubmit={submit} style={{ display: 'grid', gap: 8 }}>
+        <form onSubmit={submit} className="member-form">
           <h2>Add a member</h2>
           <input placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
           <input type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
